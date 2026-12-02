@@ -13,20 +13,52 @@
 -->
 <script>
 export default {
-  // TODO: data() { return { ... } }
-  // TODO: computed: { ... }
-  // TODO: methods: { ... }
+  data() {
+    return {
+      tasks: [
+        { id: 1, text: 'Уборка', done: false },
+        { id: 2, text: 'Стирка', done: false },
+        { id: 3, text: 'Готовка', done: true },
+      ],
+      showHint: false,
+    }
+  },
+  computed: {
+    showList() { return this.tasks.length},
+    activeTasks() { return this.tasks.filter((task) => !task.done)}
+  },
+  methods: {
+    isShowHint() {
+      return this.showHint = !this.showHint
+    }
+  }
 }
 </script>
 
 <template>
   <div>
     <h1>Список задач (Options API)</h1>
+    <ul v-if="showList">
+      <li @click="task.done = !task.done" :class="{done: task.done}" v-for="task in tasks" :key="task.id">
+        {{ task.text }}
+      </li>
+    </ul>
+    <p v-else>Список пуст</p>
+
+    <button @click="isShowHint">
+      {{!showHint ? 'Показать подсказку' : 'Скрыть подсказку'}}
+    </button>
+    <div v-show="showHint">
+      Подсказка
+      {{ activeTasks.length }}
+    </div>
     <!-- TODO: список задач или сообщение «Список пуст» -->
     <!-- TODO: кнопка «Показать подсказку» и сама подсказка -->
   </div>
 </template>
 
 <style scoped>
-/* TODO: стиль для выполненной задачи */
+.done {
+  text-decoration: line-through;
+}/* TODO: стиль для выполненной задачи */
 </style>
