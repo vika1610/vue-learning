@@ -18,12 +18,38 @@
   Подсказки — в файле hints.md рядом.
 -->
 <script setup>
+import { ref } from 'vue'
+
+const tasks = ref([
+  { id: 1, text: 'Уборка', done: false},
+  { id: 2, text: 'Стирка', done: false},
+  { id: 3, text: 'Готовка', done: true},
+]);
+
+// const tasks = ref([]);
+
+const showHint = ref(false);
 // TODO: массив задач в ref и флаг для показа подсказки
 </script>
 
 <template>
   <div>
     <h1>Список задач</h1>
+
+    <ul v-if="tasks.length">
+      <li @click="task.done = !task.done" :class="{done: task.done}" v-for="task in tasks" :key="task.id">
+        {{ task.text }}
+      </li>
+    </ul>
+    <p v-else>Список пуст</p>
+
+    <button @click="showHint = !showHint">
+      {{!showHint ? 'Показать подсказку' : 'Скрыть подсказку'}}
+    </button>
+    <div v-show="showHint">
+      Подсказка
+    </div>
+
     <!-- TODO: список задач или сообщение «Список пуст» -->
     <!-- TODO: кнопка «Показать подсказку» и сама подсказка -->
   </div>
@@ -31,4 +57,7 @@
 
 <style scoped>
 /* TODO: стиль для выполненной задачи */
+.done {
+  text-decoration: line-through;
+}
 </style>
